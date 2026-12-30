@@ -1,0 +1,117 @@
+version: 2
+updates:
+  # template:begin
+  # scripts/scaffold.sh keeps the chosen stack's ecosystem at the application root.
+  # It removes the Docker entry without --tenancy or for a manifests-only tenant, and
+  # deletes every line and block marked `template`.
+  # template:end
+  # This file is yours and listed in `.templatesyncignore`: add the ecosystems your
+  # application needs here.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /stacks/go/.github/workflows # template
+      - /stacks/dotnet/.github/workflows # template
+      - /stacks/svelte/.github/workflows # template
+      - /stacks/svelte-site/.github/workflows # template
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    # `.releaserc` releases a patch for `build(deps)` commits, which is how runtime packages and
+    # the base image reach production. Workflow updates change nothing the app serves, so they
+    # use the `ci` prefix and release nothing.
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    # The devantler-tech callers (release, template-sync and, for a tenant, the publish-app
+    # action) move together in one PR instead of one PR each. The publish-app action signs as
+    # this repository, so a new revision needs no Platform approval (ADR 0017).
+    groups:
+      devantler-tech-actions:
+        patterns:
+          - "devantler-tech/*"
+      # A group applies to EITHER version updates or security updates, never both, and the key
+      # above defaults to `version-updates`, so this second group is what groups advisories.
+      devantler-tech-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "devantler-tech/*"
+    cooldown:
+      default-days: 7
+      # devantler-tech actions/workflows are our own code — bump now, no cooldown.
+      exclude:
+        - "devantler-tech/*"
+
+  # tenancy:begin
+  # image:begin
+  - package-ecosystem: docker
+    directories:
+      - /
+      - /stacks/go # template
+      - /stacks/go-job # template
+      - /stacks/dotnet # template
+      - /stacks/svelte # template
+      - /stacks/svelte-site # template
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    cooldown:
+      default-days: 7
+  # image:end
+  # tenancy:end
+
+  # dependabot-go:begin
+  - package-ecosystem: gomod
+    directory: /stacks/go
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    cooldown:
+      default-days: 7
+  # dependabot-go:end
+
+  # dependabot-dotnet:begin
+  - package-ecosystem: nuget
+    directory: /stacks/dotnet
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    cooldown:
+      default-days: 7
+  # dependabot-dotnet:end
+
+  # dependabot-svelte:begin
+  - package-ecosystem: npm
+    directories: # npm-template-directories
+      - /stacks/svelte # template
+      - /stacks/svelte-entries # template
+      - /stacks/svelte-accounts # template
+      - /stacks/svelte-site # template
+      - /stacks/svelte-site-form # template
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    groups:
+      npm:
+        patterns:
+          - "*"
+    ignore:
+      # svelte-check and typescript-eslint declare a TypeScript peer range below 7, so a
+      # TypeScript 7 update cannot install. Remove this once both accept TypeScript 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+    cooldown:
+      default-days: 7
+  # dependabot-svelte:end
