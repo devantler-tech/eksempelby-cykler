@@ -12,11 +12,11 @@ jobs:
       contents: read # checkout only; proposed code receives no package credential
     steps:
       - name: 📥 Prepare read-only workspace
-        uses: devantler-tech/.github/actions/prepare-read-only-workspace@4aad542135e234b01cdc62d30ae3dbb1a3b764bf # v28.19.0
+        uses: devantler-tech/.github/actions/prepare-read-only-workspace@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
       # Sets up the SDK global.json pins, then builds and tests the solution.
       # Warnings are errors, so this also enforces the analyzers and code style.
       - name: 🧪 Build and test
-        uses: devantler-tech/.github/actions/run-dotnet-tests@4aad542135e234b01cdc62d30ae3dbb1a3b764bf # v28.19.0
+        uses: devantler-tech/.github/actions/run-dotnet-tests@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
         with:
           # Public dependencies need no authenticated restore or coverage upload.
           github-token: ""
