@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { bookingHref, pages, type Language } from '#lib/site.js';
-	import { words } from '#lib/text.js';
+	import Action from '#lib/pages/Action.svelte';
+	import { pages, type Language } from '#lib/site.js';
 
 	let { language }: { language: Language } = $props();
 	let text = $derived(pages.front[language]);
@@ -8,10 +8,7 @@
 
 <h1>{text.heading}</h1>
 <p>{text.intro}</p>
-{#if bookingHref}
-	<p><a class="action" href={bookingHref}>{words[language].book}</a></p>
-{/if}
-<p><a class:action={!bookingHref} href={pages.prices[language].path}>{text.action}</a></p>
+<Action {language} href={pages.prices[language].path} label={text.action} />
 <h2>{text.steps}</h2>
 <ol>
 	<li>{text.first}</li>
