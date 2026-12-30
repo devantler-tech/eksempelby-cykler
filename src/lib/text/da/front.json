@@ -1,0 +1,13 @@
+{
+  "menu": "Forside",
+  "title": "Cykelværksted i Eksempelby | Eksempelby Cykler",
+  "description": "Få din cykel repareret i Eksempelby. Se priser på eftersyn, lapning og bremser, og find åbningstiderne. Et eksempel fra Devantler Tech.",
+  "heading": "Din cykel, klar igen",
+  "intro": "Vi reparerer hverdagscykler, elcykler og ladcykler. Du får prisen, før vi går i gang.",
+  "action": "Se priser",
+  "steps": "Sådan foregår det",
+  "first": "Kom forbi med cyklen i åbningstiden.",
+  "next": "Vi ser på den sammen, og du får en pris.",
+  "last": "Du får besked, når den er klar.",
+  "opening": "Se åbningstiderne"
+}

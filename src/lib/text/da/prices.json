@@ -1,0 +1,14 @@
+{
+  "slug": "priser",
+  "menu": "Priser",
+  "title": "Priser på cykelreparation | Eksempelby Cykler",
+  "description": "Faste priser på eftersyn, lapning, bremser og gear. Reservedele kommer oveni, og du får prisen, før vi går i gang.",
+  "repair": "Reparation",
+  "price": "Pris",
+  "small": "Lille eftersyn: bremser, gear, kæde og lufttryk",
+  "full": "Stort eftersyn: også hjul, lejer og kabler",
+  "puncture": "Lapning eller ny slange",
+  "brakes": "Nye bremseklodser, for eller bag",
+  "gears": "Justering af gear",
+  "note": "Priserne er med moms og uden reservedele. De er eksempler ligesom butikken."
+}

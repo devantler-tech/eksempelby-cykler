@@ -1,0 +1,14 @@
+{
+  "slug": "prices",
+  "menu": "Prices",
+  "title": "Bike repair prices | Eksempelby Cykler",
+  "description": "Fixed prices for services, punctures, brakes and gears. Parts are extra, and you get the price before we start.",
+  "repair": "Repair",
+  "price": "Price",
+  "small": "Small service: brakes, gears, chain and tyre pressure",
+  "full": "Full service: also wheels, bearings and cables",
+  "puncture": "Puncture repair or new inner tube",
+  "brakes": "New brake pads, front or rear",
+  "gears": "Gear adjustment",
+  "note": "Prices include VAT but not parts. They are examples, like the shop."
+}

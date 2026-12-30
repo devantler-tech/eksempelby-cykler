@@ -35,9 +35,9 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: app
+  name: eksempelby-cykler
   labels:
-    app.kubernetes.io/name: app
+    app.kubernetes.io/name: eksempelby-cykler
 spec:
   endpointSelector: {}
   ingress:
@@ -49,24 +49,3 @@ spec:
         - ports:
             - port: "3000"
               protocol: TCP
-    # backing-services:begin
-    # Intra-namespace: app ⇄ CloudNativePG database (and CNPG replication).
-    # Delete the database selector if your tenant has no database (cluster.yaml
-    # removed); delete the whole rule if nothing in the namespace talks to a peer.
-    - fromEndpoints:
-        - matchLabels:
-            k8s:app.kubernetes.io/name: app
-        - matchLabels:
-            k8s:cnpg.io/cluster: app-db
-  egress:
-    # Intra-namespace: app → database (and CNPG replication between instances).
-    # Delete the database selector if your tenant has no database.
-    - toEndpoints:
-        - matchLabels:
-            k8s:app.kubernetes.io/name: app
-        - matchLabels:
-            k8s:cnpg.io/cluster: app-db
-    # Kube API — the CNPG operator manages the Cluster. Delete if no database.
-    - toEntities:
-        - kube-apiserver
-    # backing-services:end
