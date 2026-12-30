@@ -10,11 +10,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: app
+  name: eksempelby-cykler
   labels:
-    app.kubernetes.io/name: app
+    app.kubernetes.io/name: eksempelby-cykler
 spec:
   maxUnavailable: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: app
+      app.kubernetes.io/name: eksempelby-cykler

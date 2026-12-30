@@ -1,0 +1,20 @@
+{
+  "locale": "en-GB",
+  "name": "English",
+  "skip": "Skip to content",
+  "menu": "Pages",
+  "missing": "Page not found",
+  "explanation": "This page does not exist.",
+  "home": "Go to the front page",
+  "error": "Something went wrong",
+  "retry": "Try again in a moment, or write to",
+  "hours": "Opening hours",
+  "closed": "Closed",
+  "other": "Special opening hours",
+  "book": "Book a time",
+  "call": "Call",
+  "about": "About the example",
+  "example": "An example from Devantler Tech. The shop doesn't exist, but the website is built like a customer's.",
+  "offer": "Get a website like this",
+  "offerLink": "https://devantler.tech/websites/"
+}

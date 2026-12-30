@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: app
+  name: eksempelby-cykler
   labels:
-    app.kubernetes.io/name: app
+    app.kubernetes.io/name: eksempelby-cykler
 spec:
   selector:
-    app.kubernetes.io/name: app
+    app.kubernetes.io/name: eksempelby-cykler
   ports:
     - name: http
       port: 80

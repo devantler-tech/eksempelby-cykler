@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app
+  name: eksempelby-cykler
   labels:
-    app.kubernetes.io/name: app
+    app.kubernetes.io/name: eksempelby-cykler
     # The platform's `validate-replica-floor` Kyverno policy (Audit) flags any
     # Deployment/StatefulSet under 2 replicas — the platform HA floor that makes
     # the drain-safe `maxUnavailable: 1` PDB (poddisruptionbudget.yaml) actually
@@ -18,7 +18,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: app
+      app.kubernetes.io/name: eksempelby-cykler
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -31,7 +31,7 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: app
+        app.kubernetes.io/name: eksempelby-cykler
     spec:
       # Pod-level PodSecurity "restricted" baseline. Set explicitly (not left
       # to a mutating webhook) so the tenant is admissible day-one on any
@@ -81,31 +81,20 @@ spec:
             - pod-template-hash
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: app
+              app.kubernetes.io/name: eksempelby-cykler
       containers:
         # ⚠️ The container name MUST equal the repository name: cd.yaml →
         # publish-app pins the freshly built image digest into the container
         # with this name. Rename `app` to your repo name throughout this file.
-        - name: app
+        - name: eksempelby-cykler
           # Placeholder only: publish-app replaces it with the built image digest
           # before deployment. An explicit version also passes scaffold admission.
-          image: ghcr.io/devantler-tech/REPLACE_ME:0.0.0
+          image: ghcr.io/devantler-tech/eksempelby-cykler:0.0.0
           ports:
             - containerPort: 3000
           env:
-            # registrations:begin
-            # registrations:end
             - name: PORT
               value: "3000"
-            # backing-services:begin
-            # Example: database URL from the CloudNativePG-generated secret
-            # (cluster.yaml creates `<cluster-name>-app`). Remove if no DB.
-            - name: DATABASE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: app-db-app
-                  key: uri
-            # backing-services:end
           # PodSecurity "restricted" compliant (the platform namespace enforces it).
           securityContext:
             runAsNonRoot: true
