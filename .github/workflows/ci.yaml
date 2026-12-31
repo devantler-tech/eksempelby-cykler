@@ -16,7 +16,7 @@ jobs:
       contents: read # checkout only; proposed code receives no credential
     steps:
       - name: 📥 Prepare read-only workspace
-        uses: devantler-tech/.github/actions/prepare-read-only-workspace@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
+        uses: devantler-tech/.github/actions/prepare-read-only-workspace@4cfb1f69f8e67a6cf34d4b9e852800066ec421fe # v28.22.5
       - name: ⚙️ Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -54,7 +54,7 @@ jobs:
       contents: read
     steps:
       - name: 📥 Prepare read-only workspace
-        uses: devantler-tech/.github/actions/prepare-read-only-workspace@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
+        uses: devantler-tech/.github/actions/prepare-read-only-workspace@4cfb1f69f8e67a6cf34d4b9e852800066ec421fe # v28.22.5
       # Go tenants drop the lint job, so cd.yaml's publication queue is checked here for every stack.
       - name: Validate concurrency queues
         run: bash scripts/validate-workflow-queues.sh
@@ -67,7 +67,7 @@ jobs:
       contents: read # checkout only; tenant code runs without secrets or write authority
     steps:
       - name: 📥 Prepare read-only workspace
-        uses: devantler-tech/.github/actions/prepare-read-only-workspace@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
+        uses: devantler-tech/.github/actions/prepare-read-only-workspace@4cfb1f69f8e67a6cf34d4b9e852800066ec421fe # v28.22.5
       - name: 🐳 Build tenant image
         run: docker build --tag tenant-delivery-check .
         shell: bash
@@ -92,7 +92,7 @@ jobs:
       # Every result in `needs` is consumed, so a job listed there can never be left out.
       - name: 📊 Require all CI checks to pass
         id: ci-checks
-        uses: devantler-tech/.github/actions/aggregate-job-checks@eec8cd2838e4714a4cbc0f0329a3d8c4a2481a2b # v28.21.0
+        uses: devantler-tech/.github/actions/aggregate-job-checks@4cfb1f69f8e67a6cf34d4b9e852800066ec421fe # v28.22.5
         with:
           check-workflow-startup: "true"
           job-results: ${{ join(needs.*.result, ' ') }}
