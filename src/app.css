@@ -5,6 +5,7 @@
 	--accent: #14506b;
 	--line: #d5d9d6;
 	--notice: #ffd23f;
+
 	/* Coloured bands reach the edges of the window, and what is in them lines up here. */
 	--edge: max(1.25rem, 50% - 32rem);
 }
@@ -15,6 +16,7 @@
 
 body {
 	margin: 0;
+	overflow-x: clip; /* The band on the front page also runs behind a scroll bar. */
 	background: var(--paper);
 	color: var(--text);
 	font: 1.0625rem/1.6 system-ui, sans-serif;

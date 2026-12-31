@@ -25,20 +25,18 @@
 			<li>{text.next}</li>
 			<li>{text.last}</li>
 		</ol>
-	</section>
-	{#if hours.week.length > 0}
-		<section><Hours {language} /></section>
-	{:else}
 		<p><a href={pages.contact[language].path}>{text.opening}</a></p>
-	{/if}
+	</section>
+	{#if hours.week.length > 0}<section><Hours {language} /></section>{/if}
 </div>
 
 <style>
 	.opening {
 		position: relative;
 		max-width: none;
-		margin: -1rem calc(var(--edge) * -1) 0;
-		padding: 2rem var(--edge) 0;
+		/* From one side of the window to the other. */
+		margin: -1rem calc(50% - 50vw) 0;
+		padding: 2rem calc(50vw - 50%) 0;
 		overflow: hidden;
 		background: var(--accent);
 		color: #fff;
