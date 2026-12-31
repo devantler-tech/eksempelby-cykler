@@ -4,7 +4,10 @@
 	--paper: #fbfaf7;
 	--accent: #14506b;
 	--line: #d5d9d6;
-	--notice: #f3e6bf;
+	--notice: #ffd23f;
+
+	/* Coloured bands reach the edges of the window, and what is in them lines up here. */
+	--edge: max(1.25rem, 50% - 32rem);
 }
 
 *,
@@ -12,9 +15,8 @@
 *::after { box-sizing: border-box; }
 
 body {
-	max-width: 44rem;
-	margin: 0 auto;
-	padding: 1.25rem;
+	margin: 0;
+	overflow-x: clip; /* The band on the front page also runs behind a scroll bar. */
 	background: var(--paper);
 	color: var(--text);
 	font: 1.0625rem/1.6 system-ui, sans-serif;
@@ -26,7 +28,10 @@ h1, h2 {
 	text-wrap: balance;
 }
 
-h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+h1 {
+	font-size: clamp(2rem, 6vw, 2.9rem);
+	letter-spacing: -0.02em;
+}
 a { color: var(--accent); }
 
 :focus-visible {
@@ -34,17 +39,21 @@ a { color: var(--accent); }
 	outline-offset: 3px;
 }
 
+main {
+	padding: 1rem var(--edge) 4rem;
+}
+
+main > * { max-width: 44rem; }
 main:focus { outline: none; }
 
 aside {
-	margin-bottom: 1.25rem;
-	padding: 0.75rem 1rem;
-	border-radius: 0.3rem;
+	padding: 0.6rem var(--edge);
 	background: var(--notice);
 	font-size: 0.95rem;
 }
 
 aside p { margin: 0; }
+aside a { color: inherit; }
 
 header {
 	display: flex;
@@ -52,8 +61,7 @@ header {
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 0.5rem 2rem;
-	padding-bottom: 1rem;
-	border-bottom: 1px solid var(--line);
+	padding: 1rem var(--edge);
 }
 
 nav {
@@ -71,7 +79,9 @@ a[aria-current] {
 
 .name {
 	color: var(--text);
-	font-weight: 700;
+	font-size: 1.25rem;
+	font-weight: 750;
+	letter-spacing: -0.01em;
 	text-decoration: none;
 }
 
@@ -90,10 +100,14 @@ a[aria-current] {
 	left: -100rem;
 }
 
-.skip:focus { position: static; }
+.skip:focus {
+	position: static;
+	display: inline-block;
+	padding: 0.6rem var(--edge);
+}
 
 footer {
-	margin-top: 3rem;
+	padding: 0.75rem var(--edge) 1.5rem;
 	border-top: 1px solid var(--line);
 	color: var(--muted);
 	font-size: 0.95rem;
